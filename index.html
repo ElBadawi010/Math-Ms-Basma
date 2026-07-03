@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساحات الأشكال المركبة وغير المنتظمة | الأستاذة بسمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16233F;
+    --navy-deep:#0E1830;
+    --steel:#2C5F7C;
+    --steel-light:#4C86A6;
+    --copper:#BE5B34;
+    --copper-light:#E08753;
+    --paper:#F7F3EA;
+    --blueprint:#EEF3F8;
+    --grid-line:#D9E4EE;
+
+    --q-bg:#E9F4FB; --q-border:#3E7FB0; --q-text:#154A6B; --q-strong:#2467A0;
+    --sol-bg:#EAF8EF; --sol-border:#379A65; --sol-text:#1C5C3B; --sol-strong:#20824F;
+    --law-bg:#FFF6E0; --law-border:#D79A2C; --law-text:#6E4E10; --law-strong:#A9760F;
+    --tip-bg:#F3EEFB; --tip-border:#8A67C9; --tip-text:#48336F; --tip-strong:#6A4CB0;
+    --fact-bg:#FDEDE7; --fact-border:#D2724A; --fact-text:#6B3520;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--blueprint), var(--blueprint));
+    color:var(--ink);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.85;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:34px 34px;
+    opacity:.5;
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,h4{font-family:'Cairo', sans-serif; margin:0;}
+
+  .wrap{position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 18px 60px;}
+
+  /* ---------- HEADER ---------- */
+  header.hero{
+    position:relative;
+    margin:0 -18px 34px;
+    padding:38px 26px 30px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,.08), transparent 45%),
+      linear-gradient(135deg, var(--navy-deep), var(--steel) 75%);
+    color:#fff;
+    overflow:hidden;
+    border-bottom:6px solid var(--copper);
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 40px);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    padding:5px 14px; border-radius:30px;
+    font-size:13px; font-weight:700; letter-spacing:.3px;
+    margin-bottom:16px;
+  }
+  header.hero h1{
+    font-size:clamp(26px,4.4vw,38px);
+    font-weight:900;
+    line-height:1.35;
+    max-width:640px;
+    position:relative; z-index:1;
+  }
+  header.hero p.lead{
+    margin-top:10px; font-size:16px; color:#DCE9F2; max-width:560px; position:relative; z-index:1;
+  }
+  .teacher-card{
+    margin-top:22px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:16px;
+    padding:14px 18px;
+    backdrop-filter:blur(2px);
+    position:relative; z-index:1;
+  }
+  .teacher-avatar{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--copper-light),var(--copper));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cairo';font-weight:900;color:#fff;font-size:20px;
+    flex:none;
+  }
+  .teacher-info b{display:block;font-size:15.5px;font-family:'Cairo';font-weight:800;}
+  .teacher-info span{font-size:13.5px;color:#DCE9F2;}
+  .wa-btn{
+    margin-inline-start:auto;
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--copper);
+    color:#fff; text-decoration:none;
+    padding:10px 18px; border-radius:30px;
+    font-weight:800; font-size:14.5px;
+    box-shadow:0 6px 16px rgba(190,91,52,.4);
+    transition:transform .15s ease;
+  }
+  .wa-btn:hover{transform:translateY(-2px);}
+
+  /* ---------- NAV MAP ---------- */
+  nav.roadmap{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:38px;
+  }
+  nav.roadmap a{
+    text-decoration:none; color:var(--ink);
+    background:#fff;
+    border:1px solid var(--grid-line);
+    border-top:4px solid var(--steel);
+    border-radius:12px;
+    padding:12px 10px;
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:0 2px 6px rgba(22,35,63,.05);
+    transition:.15s;
+  }
+  nav.roadmap a small{display:block;font-weight:500;color:#6b7686;margin-top:3px;font-size:11.5px;}
+  nav.roadmap a:hover{transform:translateY(-3px); border-top-color:var(--copper);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.page{
+    background:#fff;
+    border:1px solid var(--grid-line);
+    border-radius:18px;
+    padding:30px 26px 34px;
+    margin-bottom:38px;
+    box-shadow:0 10px 30px rgba(22,35,63,.06);
+    position:relative;
+    scroll-margin-top:20px;
+  }
+  .page-tab{
+    position:absolute;
+    top:-16px; right:26px;
+    background:var(--steel);
+    color:#fff;
+    font-family:'Cairo'; font-weight:800; font-size:13px;
+    padding:6px 16px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(44,95,124,.35);
+  }
+  .page-tab.copper{background:var(--copper); box-shadow:0 4px 10px rgba(190,91,52,.35);}
+  section.page > h2{
+    font-size:23px; font-weight:900; color:var(--navy-deep);
+    margin-top:6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section.page > h2 .ico{
+    width:38px;height:38px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--blueprint); flex:none;
+  }
+  section.page > p.intro{color:#4B5A70; font-size:15px; margin:10px 0 22px; max-width:700px;}
+
+  .ruler-divider{
+    height:14px; margin:26px 0;
+    background-image:repeating-linear-gradient(90deg, var(--copper-light) 0 2px, transparent 2px 22px);
+    background-position:center;
+    background-repeat:repeat-x;
+    background-size:auto 8px;
+    opacity:.55;
+  }
+
+  h3.sub{
+    font-family:'Cairo'; font-weight:800; font-size:17px;
+    color:var(--steel); margin:26px 0 12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  h3.sub::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--copper); transform:rotate(45deg); display:inline-block;}
+
+  /* ---------- BOX TYPES ---------- */
+  .box{
+    border-radius:14px;
+    padding:16px 18px;
+    margin:14px 0;
+    border:1.5px solid;
+    position:relative;
+  }
+  .box .box-label{
+    font-family:'Cairo'; font-weight:800; font-size:13.5px;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:3px 12px; border-radius:20px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .question{background:var(--q-bg); border-color:var(--q-border); color:var(--q-text);}
+  .question .box-label{background:var(--q-border);}
+  .solution{background:var(--sol-bg); border-color:var(--sol-border); color:var(--sol-text);}
+  .solution .box-label{background:var(--sol-border);}
+  .law{background:var(--law-bg); border-color:var(--law-border); color:var(--law-text);}
+  .law .box-label{background:var(--law-strong);}
+  .tip{background:var(--tip-bg); border-color:var(--tip-border); color:var(--tip-text);}
+  .tip .box-label{background:var(--tip-strong);}
+  .fact{background:var(--fact-bg); border-color:var(--fact-border); color:var(--fact-text);}
+  .fact .box-label{background:var(--fact-border);}
+
+  .box p{margin:6px 0;}
+  .box .formula{
+    font-family:'Cairo'; font-weight:800; font-size:16px;
+    background:rgba(255,255,255,.6);
+    display:inline-block; padding:4px 14px; border-radius:8px; margin:4px 0;
+    direction:ltr; unicode-bidi:embed;
+  }
+  .steps{margin:8px 0 0; padding-inline-start:20px;}
+  .steps li{margin:5px 0;}
+
+  .reveal-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--sol-strong); color:#fff; border:none;
+    font-family:'Tajawal'; font-weight:700; font-size:13.5px;
+    padding:8px 16px; border-radius:20px; cursor:pointer;
+    margin-top:6px;
+  }
+  .reveal-btn:hover{filter:brightness(1.08);}
+  .solution-content{display:none; margin-top:12px;}
+  .solution-content.open{display:block;}
+
+  /* laws table */
+  table.laws{
+    width:100%; border-collapse:collapse;
+    margin:14px 0 6px;
+    font-size:14.5px;
+    border-radius:12px; overflow:hidden;
+    border:1.5px solid var(--law-border);
+  }
+  table.laws th{
+    background:var(--steel); color:#fff; font-family:'Cairo'; font-weight:700;
+    padding:10px 12px; text-align:center;
+  }
+  table.laws td{
+    padding:12px; border-top:1px solid var(--law-border);
+    background:var(--law-bg); text-align:center; color:var(--law-text);
+  }
+  table.laws td.shape-name{font-family:'Cairo'; font-weight:800; color:var(--law-strong); white-space:nowrap;}
+  table.laws td.formula-cell{font-family:'Cairo'; font-weight:800; direction:ltr; font-size:16px;}
+
+  /* shape gallery */
+  .shape-gallery{display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin:16px 0;}
+  .shape-card{
+    text-align:center; width:150px;
+  }
+  .shape-card svg{width:100%; height:auto;}
+  .shape-card span{display:block; font-size:12.5px; font-weight:700; color:var(--steel); margin-top:6px;}
+
+  .figure-wrap{display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin:10px 0 18px;}
+  .figure-wrap svg{flex:none;}
+  .figure-caption{font-size:13px; color:#6b7686;}
+
+  /* practice grid */
+  .practice-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:10px;}
+  .practice-grid .box{margin:0;}
+
+  .quiz-list{list-style:none; margin:0; padding:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+  .quiz-list li{
+    background:var(--q-bg); border:1.3px solid var(--q-border); border-radius:10px;
+    padding:10px 14px; font-weight:600; font-size:14.5px; color:var(--q-text);
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .quiz-list li b{
+    background:var(--q-border); color:#fff; font-family:'Cairo';
+    width:22px;height:22px; border-radius:50%; flex:none;
+    display:flex;align-items:center;justify-content:center; font-size:12px;
+  }
+  .quiz-list.word li{grid-column:1/-1;}
+
+  footer{
+    text-align:center; padding:30px 10px 10px; color:#6b7686; font-size:13.5px; position:relative; z-index:1;
+  }
+  footer .sig{
+    font-family:'Cairo'; font-weight:800; color:var(--steel); font-size:16px; margin-bottom:6px;
+  }
+
+  @media print{
+    body::before{display:none;}
+    .wa-btn, nav.roadmap, .reveal-btn{display:none !important;}
+    .solution-content{display:block !important;}
+    section.page{box-shadow:none; break-inside:avoid;}
+  }
+
+  @media (max-width:640px){
+    nav.roadmap{grid-template-columns:repeat(2,1fr);}
+    .teacher-card{flex-direction:column; align-items:flex-start;}
+    .wa-btn{margin-inline-start:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="hero-eyebrow">📐 الفصل الثامن — القياس، المساحة والحجم</span>
+    <h1>مساحات الأشكال المركبة وغير المنتظمة</h1>
+    <p class="lead">ملزمة مرتّبة خطوة بخطوة: من التهيئة، إلى الاستكشاف، إلى الدرس والتطبيقات — بالسؤال الأزرق، والحل الأخضر، والقانون الأصفر 🎯</p>
+    <div class="teacher-card">
+      <div class="teacher-avatar">ب</div>
+      <div class="teacher-info">
+        <b>الأستاذة بسمة</b>
+        <span>إعداد وتنظيم الملزمة</span>
+      </div>
+      <a class="wa-btn" href="https://wa.me/201021233879" target="_blank" rel="noopener">
+        💬 تواصل واتساب — 010 2123 3879+
+      </a>
+    </div>
+  </header>
+
+  <nav class="roadmap">
+    <a href="#sec-tahiya">١<small>التهيئة</small></a>
+    <a href="#sec-lab">٢<small>معمل القياس</small></a>
+    <a href="#sec-lesson">٣<small>الدرس ٨-١</small></a>
+    <a href="#sec-examples">٤<small>أمثلة تطبيقية</small></a>
+  </nav>
+
+  <!-- ============ SECTION 1: التهيئة ============ -->
+  <section class="page" id="sec-tahiya">
+    <span class="page-tab">صفحة ١١</span>
+    <h2><span class="ico">🧮</span> التهيئة</h2>
+    <p class="intro">قبل ما نبدأ الدرس، يلا نراجع بسرعة المهارات السابقة اللي هنحتاجها: ترتيب العمليات، تعويض المتغيرات، وحساب π. راجعي الأمثلة الثلاثة، وبعدين جرّبي الاختبار السريع.</p>
+
+    <h3 class="sub">مثال ١ — ناتج الضرب</h3>
+    <div class="box law">
+      <span class="box-label">📘 القانون</span>
+      <p>أوجد ناتج: <span class="formula">¼ × 5 × 6²</span></p>
+    </div>
+    <button class="reveal-btn" onclick="toggleSol(this)">👁 إظهار الحل</button>
+    <div class="solution-content">
+      <div class="box solution">
+        <span class="box-label">✅ الحل</span>
+        <ol class="steps">
+          <li>أوجد قيمة <span class="formula">6² = 36</span></li>
+          <li>اضرب 5 في 36 → <span class="formula">180</span></li>
+          <li>اضرب ¼ في 180 → <span class="formula">= 60</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sub">مثال ٢ — تعويض المتغيرات</h3>
+    <div class="box law">
+      <span class="box-label">📘 القانون</span>
+      <p>أوجد قيمة <span class="formula">2أب + 2بجـ + 2أجـ</span> إذا كانت أ = 7، ب = 4، جـ = 2</p>
+    </div>
+    <button class="reveal-btn" onclick="toggleSol(this)">👁 إظهار الحل</button>
+    <div class="solution-content">
+      <div class="box solution">
+        <span class="box-label">✅ الحل</span>
+        <ol class="steps">
+          <li>عوّض بالقيم: <span class="formula">2(7)(4) + 2(4)(2) + 2(7)(2)</span></li>
+          <li>اضرب كل حد: <span class="formula">56 + 16 + 28</span></li>
+          <li>اجمع النواتج → <span class="formula">= 100</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sub">مثال ٣ — استعمال π</h3>
+    <div class="box law">
+      <span class="box-label">📘 القانون</span>
+      <p>أوجد قيمة <span class="formula">π × 16²</span> مستعملًا π ≈ 3.14، وقرّبي الجواب إلى أقرب جزء من عشرة</p>
+    </div>
+    <button class="reveal-btn" onclick="toggleSol(this)">👁 إظهار الحل</button>
+    <div class="solution-content">
+      <div class="box solution">
+        <span class="box-label">✅ الحل</span>
+        <ol class="steps">
+          <li>أوجد قيمة <span class="formula">16² = 256</span></li>
+          <li>اضرب 3.14 × 256 → <span class="formula">≈ 803.8</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ruler-divider"></div>
+
+    <h3 class="sub">اختبار سريع — جربي بنفسك 💪</h3>
+    <p class="intro" style="margin-top:-4px;">حلّي الأسئلة دي بنفس الأسلوب اللي فوق، من غير ما تشوفي الحل.</p>
+
+    <ul class="quiz-list">
+      <li><b>1</b> ¼ × 8 × 12</li>
+      <li><b>2</b> ¼ × 4 × 9²</li>
+    </ul>
+
+    <ul class="quiz-list word" style="margin-top:10px;">
+      <li><b>3</b> رياضة: يمارس سلمان رياضة المشي خمسة أيام في الأسبوع، حيث يمشي مسافة 3 كم في اليوم الواحد. فإذا قرر أن يمشي ¼ هذه المسافة فقط كل يوم، فكم كيلومترًا يمشي في الأسبوع الواحد؟</li>
+    </ul>
+
+    <p class="intro" style="margin:18px 0 6px;">أوجدي قيمة <b style="color:var(--q-strong)">2أب + 2بجـ + 2أجـ</b> إذا علمتِ أن:</p>
+    <ul class="quiz-list">
+      <li><b>4</b> أ = 5، ب = 4، جـ = 8</li>
+      <li><b>5</b> أ = 2، ب = 3، جـ = 9</li>
+      <li><b>6</b> أ = 4.5، ب = 9.2، جـ = 1.7</li>
+      <li><b>7</b> أ = 6.2، ب = 4.6، جـ = 8.10</li>
+    </ul>
+
+    <p class="intro" style="margin:18px 0 6px;">أوجدي قيمة كل عبارة، مستعملةً π ≈ 3.14، ومقرّبةً الجواب لأقرب جزء من عشرة:</p>
+    <ul class="quiz-list">
+      <li><b>8</b> π × 15</li>
+      <li><b>9</b> 2 × π × 2.3</li>
+      <li><b>10</b> π × 7²</li>
+      <li><b>11</b> π × (19 ÷ 2)²</li>
+    </ul>
+    <ul class="quiz-list word" style="margin-top:10px;">
+      <li><b>12</b> فطائر: تُقدَّر المسافة الدائرية حول رغيف فطيرة قُطرها 14 بوصة بالمقدار π × 14. أوجدي هذه المسافة، مقرّبةً الجواب إلى أقرب جزء من عشرة.</li>
+    </ul>
+  </section>
+
+  <!-- ============ SECTION 2: معمل القياس ============ -->
+  <section class="page" id="sec-lab">
+    <span class="page-tab copper">استكشاف ١-٨ · صفحة ١٢</span>
+    <h2><span class="ico">🗺️</span> معمل القياس: مساحات الأشكال غير المنتظمة</h2>
+    <p class="intro">الشكل غير المنتظم هو الذي لا تكون جوانبه قِطعًا مستقيمة بالكامل. ولتقدير مساحته، نقسّمه إلى أشكال أبسط، ثم نوجد مجموع مساحات هذه الأشكال.</p>
+
+    <div class="box question">
+      <span class="box-label">🎯 نشاط</span>
+      <p>قدّري مساحة دولة الإمارات العربية المتحدة في الشكل المجاور.</p>
+      <p><b>الخطوة ١:</b> قسّمي الشكل إلى مثلث وشبه منحرف.</p>
+    </div>
+
+    <div class="figure-wrap">
+      <svg viewBox="0 0 220 190" width="220" height="190">
+        <polygon points="40,150 150,150 190,40 90,20 55,70" fill="#FDE9B8" stroke="var(--copper)" stroke-width="2.5"/>
+        <line x1="90" y1="20" x2="150" y2="150" stroke="var(--steel)" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="60" y="180" font-size="11" fill="var(--ink)" font-family="Cairo">شبه منحرف</text>
+        <text x="150" y="100" font-size="11" fill="var(--ink)" font-family="Cairo">مثلث</text>
+        <text x="98" y="15" font-size="10" fill="var(--steel)">ق = 220</text>
+        <text x="163" y="95" font-size="10" fill="var(--steel)">ع = 280</text>
+      </svg>
+      <p class="figure-caption">تقسيم شكل الإمارات إلى مثلث (يمين) وشبه منحرف (يسار) — كل الأبعاد بالكيلومتر.</p>
+    </div>
+
+    <h3 class="sub">مساحة المثلث</h3>
+    <div class="box law">
+      <span class="box-label">📘 القانون</span>
+      <span class="formula">م = ½ ق ع</span>
+    </div>
+    <div class="box solution">
+      <span class="box-label">✅ الحل</span>
+      <ol class="steps">
+        <li>عوّضي: <span class="formula">م = ½ × 220 × 280</span> (ق = 220، ع = 280)</li>
+        <li>بسّطي → <span class="formula">م = 30800 كلم²</span></li>
+      </ol>
+    </div>
+
+    <h3 class="sub">مساحة شبه المنحرف</h3>
+    <div class="box law">
+      <span class="box-label">📘 القانون</span>
+      <span class="formula">م = ½ ع (ق + ق١)</span>
+    </div>
+    <div class="box solution">
+      <span class="box-label">✅ الحل</span>
+      <ol class="steps">
+        <li>عوّضي: <span class="formula">م = ½ × 140 × (410 + 290)</span> (ع = 140، ق = 410، ق١ = 290)</li>
+        <li>بسّطي → <span class="formula">م = 49000 كلم²</span></li>
+      </ol>
+    </div>
+
+    <div class="box fact">
+      <span class="box-label">🇦🇪 النتيجة النهائية</span>
+      <p>المساحة الكلية لدولة الإمارات ≈ 30800 + 49000 = <b>79800 كلم²</b></p>
+      <p style="font-size:13px;">✔️ تحقّقي من معقولية الإجابة: حُلّي المسألة بطريقة أخرى، ثم قارني بين الإجابتين.</p>
+    </div>
+
+    <div class="ruler-divider"></div>
+
+    <h3 class="sub">حلّي النتائج — خريطة مصر 🇪🇬</h3>
+    <div class="figure-wrap">
+      <svg viewBox="0 0 200 190" width="190" height="190">
+        <polygon points="55,15 150,15 175,80 130,175 70,175 30,110" fill="#FCF3CE" stroke="var(--copper)" stroke-width="2.5"/>
+        <line x1="150" y1="15" x2="70" y2="175" stroke="var(--steel)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="55" y1="15" x2="130" y2="175" stroke="var(--steel)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="75" y="10" font-size="10" fill="var(--steel)">100 كم</text>
+        <text x="178" y="60" font-size="10" fill="var(--steel)">200 كم</text>
+      </svg>
+      <p class="figure-caption">قُسِّمت خريطة مصر المجاورة إلى عدّة مضلعات لتقدير مساحتها.</p>
+    </div>
+    <ul class="quiz-list word">
+      <li><b>1</b> اشرحي كيف تُستعمل المضلعات في تقدير مساحة الخريطة.</li>
+      <li><b>2</b> قدّري مساحة كل جزء من الأجزاء.</li>
+      <li><b>3</b> قدّري مساحة الخريطة كاملةً.</li>
+      <li><b>4</b> بحث: استعملي الإنترنت لإيجاد المساحة الكلية الحقيقية لمصر، وقارني بينها وبين إجابتك في السؤال (٣).</li>
+      <li><b>5</b> بحث: قدّري مساحة دولة أخرى تختارينها، ثم قارني تقديرك بالمساحة الفعلية.</li>
+    </ul>
+  </section>
+
+  <!-- ============ SECTION 3: الدرس 8-1 ============ -->
+  <section class="page" id="sec-lesson">
+    <span class="page-tab">الدرس ٨-١ · صفحة ١٣</span>
+    <h2><span class="ico">🏎️</span> مساحات الأشكال المركبة</h2>
+
+    <div class="box question">
+      <span class="box-label">🚦 استعدّي — سباق سيارات</span>
+      <p>يُظهر الشكل المجاور ميدانًا لسباق سيارات، حيث تتكوّن حلبة السباق من عدّة مضلعات مجتمعة.</p>
+      <ol class="steps">
+        <li>حدّدي بعض المضلعات التي تشكّل ميدان السباق.</li>
+        <li>كيف تُستعمل هذه المضلعات في إيجاد مساحة الميدان؟</li>
+      </ol>
+    </div>
+
+    <div class="figure-wrap" style="justify-content:center;">
+      <svg viewBox="0 0 260 140" width="260" height="140">
+        <rect x="20" y="20" width="220" height="100" rx="45" fill="#DCEFE3" stroke="var(--steel)" stroke-width="2.5"/>
+        <rect x="55" y="45" width="150" height="50" rx="16" fill="#fff" stroke="var(--copper)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="130" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-family="Cairo">ميدان السباق</text>
+      </svg>
+    </div>
+
+    <p style="text-align:center; font-family:'Cairo'; font-weight:800; color:var(--steel); margin:6px 0 18px;">
+      🔷 يتكوّن <span style="color:var(--copper)">الشكل المركّب</span> من شكلين بسيطين أو أكثر
+    </p>
+
+    <div class="shape-gallery">
+      <div class="shape-card">
+        <svg viewBox="0 0 120 90"><polygon points="10,75 90,75 60,15" fill="#EAF4FB" stroke="var(--steel)" stroke-width="2.5"/><polygon points="10,75 90,75 90,20" fill="none" stroke="var(--copper)" stroke-width="2" stroke-dasharray="4 3"/></svg>
+        <span>مثلث + شبه منحرف</span>
+      </div>
+      <div class="shape-card">
+        <svg viewBox="0 0 120 90"><rect x="25" y="20" width="55" height="55" fill="#EAF8EF" stroke="var(--steel)" stroke-width="2.5"/><path d="M80,20 A27.5,27.5 0 0 1 80,75 Z" fill="#FFF6E1" stroke="var(--copper)" stroke-width="2.5"/></svg>
+        <span>مربع + نصف دائرة</span>
+      </div>
+      <div class="shape-card">
+        <svg viewBox="0 0 120 90"><polygon points="15,30 65,30 80,60 30,60" fill="#F3EEFB" stroke="var(--steel)" stroke-width="2.5"/><rect x="65" y="30" width="35" height="30" fill="#EAF4FB" stroke="var(--copper)" stroke-width="2" stroke-dasharray="4 3"/></svg>
+        <span>متوازي أضلاع + مستطيل</span>
+      </div>
+    </div>
+
+    <p class="intro">ولإيجاد مساحة شكل مركّب، نقسمه إلى أشكال بسيطة يسهل إيجاد مساحاتها، ثم نوجد مجموع هذه المساحات. وفيما يأتي مراجعة لأهم قوانين المساحات:</p>
+
+    <table class="laws">
+      <tr><th>الشكل</th><th>التعبير اللفظي</th><th>الرمز</th></tr>
+      <tr>
+        <td class="shape-name">متوازي الأضلاع</td>
+        <td>مساحته ناتج ضرب القاعدة في الارتفاع</td>
+        <td class="formula-cell">م = ق × ع</td>
+      </tr>
+      <tr>
+        <td class="shape-name">المثلث</td>
+        <td>مساحته نصف ناتج ضرب قاعدته في ارتفاعه</td>
+        <td class="formula-cell">م = ½ ق ع</td>
+      </tr>
+      <tr>
+        <td class="shape-name">شبه المنحرف</td>
+        <td>مساحته نصف ناتج ضرب الارتفاع في مجموع القاعدتين</td>
+        <td class="formula-cell">م = ½ ع(ق+ق١)</td>
+      </tr>
+      <tr>
+        <td class="shape-name">الدائرة</td>
+        <td>مساحتها ناتج ضرب π في مربع نصف القطر</td>
+        <td class="formula-cell">م = π نق²</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ============ SECTION 4: أمثلة تطبيقية ============ -->
+  <section class="page" id="sec-examples">
+    <span class="page-tab copper">أمثلة · صفحة ١٤</span>
+    <h2><span class="ico">✏️</span> أمثلة تطبيقية</h2>
+
+    <h3 class="sub">مثال ١ — إيجاد مساحة شكل مركّب</h3>
+    <div class="box question">
+      <span class="box-label">❓ السؤال</span>
+      <p>أوجدي مساحة الشكل المركّب المجاور، مع العلم أنه يمكن تقسيم الشكل إلى نصف دائرة ومثلث.</p>
+    </div>
+    <div class="figure-wrap">
+      <svg viewBox="0 0 180 110" width="180" height="110">
+        <polygon points="10,90 150,90 150,20" fill="#EAF4FB" stroke="var(--steel)" stroke-width="2.5"/>
+        <path d="M150,20 A35,35 0 0 1 150,90" fill="#FFF6E1" stroke="var(--copper)" stroke-width="2.5"/>
+        <text x="75" y="105" font-size="10" fill="var(--ink)">11 م</text>
+        <text x="160" y="58" font-size="10" fill="var(--ink)">6 م</text>
+      </svg>
+      <p class="figure-caption">قاعدة المثلث 11م، ارتفاعه 6م، ونصف القطر 3م.</p>
+    </div>
+    <button class="reveal-btn" onclick="toggleSol(this)">👁 إظهار الحل</button>
+    <div class="solution-content">
+      <div class="box solution">
+        <span class="box-label">✅ الحل</span>
+        <p><b>مساحة المثلث:</b> <span class="formula">م = ½ ق ع = ½ × 11 × 6 = 33</span></p>
+        <p><b>مساحة نصف الدائرة:</b> <span class="formula">م = ½ π نق² = ½ × 3.14 × 3² ≈ 14.1</span></p>
+        <p>مساحة الشكل الكلية ≈ <span class="formula">33 + 14.1 = 47.1 م²</span></p>
+      </div>
+    </div>
+
+    <h3 class="sub">تحقّقي من فهمكِ</h3>
+    <p class="intro" style="margin-top:-4px;">أوجدي مساحة كل شكل، مقرّبةً الجواب إلى أقرب جزء من عشرة إذا لزم ذلك:</p>
+    <div class="practice-grid">
+      <div class="box question">
+        <span class="box-label">أ</span>
+        <p>شكل L مكوّن من مستطيلين، بأبعاد 12سم و6سم و18سم.</p>
+      </div>
+      <div class="box question">
+        <span class="box-label">ب</span>
+        <p>شكل مكوّن من مستطيل ونصف دائرة، بأبعاد 7 أقدام و15 قدمًا.</p>
+      </div>
+      <div class="box question">
+        <span class="box-label">ج</span>
+        <p>شكل شبه منحرف بأبعاد 20م و13م و20م و25م.</p>
+      </div>
+    </div>
+
+    <div class="ruler-divider"></div>
+
+    <h3 class="sub">⛳ مثال من واقع الحياة — جولف</h3>
+    <div class="box question">
+      <span class="box-label">❓ السؤال</span>
+      <p>يبيّن الشكل المجاور مخططًا لملعب جولف مصغّر، مكوّن من شبه منحرف ومتوازي أضلاع. فكم قدمًا مربعة من الأعشاب يحتاج هذا المخطط؟</p>
+    </div>
+    <div class="figure-wrap">
+      <svg viewBox="0 0 200 110" width="200" height="110">
+        <polygon points="15,90 60,30 130,30 175,90" fill="#DCEFE3" stroke="var(--copper)" stroke-width="2.5"/>
+        <line x1="60" y1="30" x2="60" y2="90" stroke="var(--steel)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="130" y1="30" x2="130" y2="90" stroke="var(--steel)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="30" y="105" font-size="9" fill="var(--ink)">شبه منحرف</text>
+        <text x="85" y="105" font-size="9" fill="var(--ink)">متوازي أضلاع</text>
+        <text x="140" y="105" font-size="9" fill="var(--ink)">شبه منحرف</text>
+      </svg>
+      <p class="figure-caption">الشبهان المنحرفان الجانبيان قاعدتاهما 3 و2 قدم بارتفاع 3 أقدام، ومتوازي الأضلاع الأوسط قاعدته 6 أقدام بارتفاع 2.5 قدم.</p>
+    </div>
+    <button class="reveal-btn" onclick="toggleSol(this)">👁 إظهار الحل</button>
+    <div class="solution-content">
+      <div class="box solution">
+        <span class="box-label">✅ الحل</span>
+        <p><b>مساحة متوازي الأضلاع:</b> <span class="formula">م = ق × ع = 6 × 2.5 = 15</span></p>
+        <p><b>مساحة شبه المنحرف:</b> <span class="formula">م = ½ ع(ق+ق١) = ½ × 3 × (3+2) = 7.5</span></p>
+        <p>لذا يحتاج الملعب إلى <span class="formula">15 + 7.5 = 22.5 قدمًا مربعة</span> من الأعشاب.</p>
+      </div>
+    </div>
+    <div class="box fact">
+      <span class="box-label">💡 معلومة طريفة</span>
+      <p>يوجد ما بين 250 إلى 450 حفرة صغيرة (Dimples) في كرة الجولف الرسمية!</p>
+    </div>
+
+    <h3 class="sub">تحقّقي من فهمكِ</h3>
+    <div class="box question">
+      <span class="box-label">د — أكواخ</span>
+      <p>يبيّن الشكل المجاور الواجهة الخلفية لكوخ خشبي، بقاعدة 15 قدمًا، وارتفاع الجزء المستطيل 12 قدمًا، وارتفاع المثلث العلوي 4 أقدام. فكم قدمًا مربعة من الخشب تُستعمل في بناء هذه الواجهة؟</p>
+    </div>
+    <div class="figure-wrap" style="justify-content:center;">
+      <svg viewBox="0 0 160 110" width="160" height="110">
+        <rect x="20" y="45" width="120" height="55" fill="#EAF4FB" stroke="var(--steel)" stroke-width="2.5"/>
+        <polygon points="20,45 80,10 140,45" fill="#FFF6E1" stroke="var(--copper)" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">✨ بالتوفيق يا نجوم الرياضيات ✨</div>
+    <div>إعداد الأستاذة بسمة &nbsp;•&nbsp; للتواصل: 010 2123 3879+</div>
+  </footer>
+
+</div>
+
+<script>
+function toggleSol(btn){
+  var content = btn.nextElementSibling;
+  var isOpen = content.classList.toggle('open');
+  btn.innerHTML = isOpen ? '🙈 إخفاء الحل' : '👁 إظهار الحل';
+}
+</script>
+</body>
+</html>
